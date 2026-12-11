@@ -24,7 +24,7 @@ export default function Projects() {
                 {project.stack.map((item) => <span key={item}>{item}</span>)}
               </div>
               <a className="case-link" href={`/projects/${project.slug}`}>
-                View case study <ArrowUpRight size={16} />
+                Details <ArrowUpRight size={16} />
               </a>
               <a className="case-link repository-link" href={project.repository} target="_blank" rel="noreferrer">
                 GitHub repository <ArrowUpRight size={16} />

@@ -60,9 +60,6 @@ export default function Navbar() {
           </a>
         ))}
       </nav>
-      <a className="availability" href="#contact">
-        <span /> Available for internships
-      </a>
       <ThemeToggle />
     </header>
   );

@@ -15,7 +15,7 @@ export default function Contact() {
         <div className="contact-copy">
           <h2>Contact</h2>
           <p>
-            Rahmet is available for software engineering internship opportunities and professional collaborations.
+            Rahmet is available for professional collaborations.
           </p>
         </div>
         <div className="contact-links">

@@ -22,7 +22,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <div className="hero-index"><span>Open to software engineering internships</span></div>
     </section>
   );
 }
