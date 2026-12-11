@@ -14,6 +14,9 @@ export default function Hero() {
           <p className="hero-intro">
             I build web and mobile applications, working across frontend, backend, and database technologies.
           </p>
+          <p className="hero-mcp-command" aria-label="Unicorn Studio MCP command">
+            <code>codex mcp add unicorn-studio --url https://mcp.unicorn.studio/mcp</code>
+          </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#projects">
               View projects <ArrowDownRight size={17} />

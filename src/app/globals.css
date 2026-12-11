@@ -106,6 +106,7 @@ button, input, textarea { color: inherit; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
 
 .hero {
+  position: relative;
   min-height: 760px;
   height: 100vh;
   max-height: 940px;
@@ -116,7 +117,21 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--wine); outline-
   border-bottom: 1px solid var(--border);
   overflow: hidden;
 }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; }
+.hero::before {
+  position: absolute;
+  z-index: 0;
+  top: 8%;
+  right: 4%;
+  width: min(52vw, 700px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(circle at 48% 48%, rgba(114,47,62,.34), rgba(114,47,62,.13) 34%, rgba(114,47,62,0) 70%);
+  filter: blur(22px);
+  animation: hero-glow-drift 14s ease-in-out infinite alternate;
+}
+.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; }
 .hero-copy h1 {
   margin: 0;
   max-width: 800px;
@@ -126,6 +141,19 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--wine); outline-
 }
 .hero-headline { max-width: 570px; margin: 38px 0 12px; font-size: 28px; line-height: 1.25; letter-spacing: -.03em; }
 .hero-intro { max-width: 560px; color: var(--muted); line-height: 1.75; font-size: 15px; }
+.hero-mcp-command {
+  width: fit-content;
+  max-width: 100%;
+  margin: 22px 0 0;
+  padding: 12px 15px;
+  border: 1px solid var(--burgundy);
+  background: rgba(114,47,62,.12);
+  color: var(--wine);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.hero-mcp-command code { font-family: Consolas, "Courier New", monospace; }
 .hero-actions { display: flex; gap: 10px; margin-top: 28px; }
 .button {
   min-height: 48px;
@@ -327,5 +355,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--wine); outline-
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: .01ms !important; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+@keyframes hero-glow-drift {
+  from { transform: translate3d(3%, -2%, 0) scale(.94); opacity: .65; }
+  to { transform: translate3d(-5%, 4%, 0) scale(1.08); opacity: 1; }
 }
